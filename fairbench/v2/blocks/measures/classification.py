@@ -269,12 +269,10 @@ def gmi(predictions, labels, sensitive=None):
     tn = ((1 - predictions) * sensitive * (1 - labels)).sum()
     p = (labels * sensitive).sum()
     n = ((1 - labels) * sensitive).sum()
-    fn = p - tp
-    fp = n - tn
 
-    precision = 0 if (tp + fp) == 0 else tp / (tp + fp)
-    recall = 0 if (tp + fn) == 0 else tp / (tp + fn)
-    value = (precision * recall) ** 0.5
+    tpr = 0 if p == 0 else tp / p
+    tnr = 0 if n == 0 else tn / n
+    value = (tpr * tnr) ** 0.5
 
     return c.Value(
         c.TargetedNumber(value, 1),
